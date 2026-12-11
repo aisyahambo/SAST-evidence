@@ -1,0 +1,16 @@
+rules:
+  - id: spring-csrf-disabled-or-ignored
+    languages: [java]
+    severity: ERROR
+    message: >
+      CSRF protection is disabled or bypassed for some endpoints
+      (csrf().disable() or ignoringAntMatchers). State-changing requests on
+      those paths can be forged by another site (CWE-352). Keep CSRF enabled
+      and use a CSRF token for all state-changing endpoints.
+    metadata:
+      cwe: "CWE-352: Cross-Site Request Forgery (CSRF)"
+      owasp: "A01:2021 Broken Access Control"
+    pattern-either:
+      - pattern: $H.csrf().disable()
+      - pattern: $X.ignoringAntMatchers(...)
+      - pattern: $X.ignoringRequestMatchers(...)

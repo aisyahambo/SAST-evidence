@@ -1,0 +1,14 @@
+rules:
+  - id: python-jwt-verify-disabled
+    languages: [python]
+    severity: ERROR
+    message: >
+      JWT is decoded without verifying its signature (verify_signature False).
+      This lets an attacker forge tokens, including alg=none, and impersonate
+      any user (CWE-347). Verify the signature and pin the algorithm, e.g.
+      jwt.decode(token, SECRET, algorithms=["HS256"]).
+    metadata:
+      cwe: "CWE-347: Improper Verification of Cryptographic Signature"
+      owasp: "A02:2021 Cryptographic Failures / A07:2021 Authentication Failures"
+    patterns:
+      - pattern: 'jwt.decode(..., options={..., "verify_signature": False, ...}, ...)'

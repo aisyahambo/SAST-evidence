@@ -1,0 +1,16 @@
+rules:
+  - id: java-jdbc-sql-injection
+    languages: [java]
+    severity: ERROR
+    message: >
+      SQL query is built from user input and passed to Statement.executeQuery().
+      This allows SQL injection (CWE-89). Use a PreparedStatement with '?'
+      placeholders and setString() instead.
+    metadata:
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      owasp: "A03:2021 - Injection"
+    mode: taint
+    pattern-sources:
+      - pattern: (Scanner $SC).nextLine()
+    pattern-sinks:
+      - pattern: $STMT.executeQuery($QUERY)
